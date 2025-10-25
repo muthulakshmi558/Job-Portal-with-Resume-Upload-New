@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Portal</title>
+
+{% load static %}   <!-- ✅ add this line -->
+
+<link href="{% static 'css/output.css' %}" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <nav class="bg-purple-700 p-4 text-white flex justify-between">
+        <a href="/" class="font-bold text-xl">JobPortal</a>
+        <div>
+            <a href="{% url 'accounts:login' %}" class="mr-4 hover:text-pink-400">Login</a>
+            <a href="{% url 'accounts:register' %}" class="hover:text-pink-400">Register</a>
+        </div>
+    </nav>
+    <div class="container mx-auto py-8">
+        {% block content %}{% endblock %}
+    </div>
+<script>
+  AOS.init();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex justify-center items-center min-h-screen bg-gray-100">
+    <div class="bg-white p-10 rounded-2xl shadow-xl w-full max-w-lg">
+        <h2 class="text-3xl font-bold text-purple-700 text-center mb-8">Job Seeker Registration</h2>
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            
+            <!-- User fields -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    {{ user_form.first_name.label_tag }}
+                    {{ user_form.first_name }}
+                </div>
+                <div>
+                    {{ user_form.last_name.label_tag }}
+                    {{ user_form.last_name }}
+                </div>
+                <div class="md:col-span-2">
+                    {{ user_form.username.label_tag }}
+                    {{ user_form.username }}
+                </div>
+                <div class="md:col-span-2">
+                    {{ user_form.email.label_tag }}
+                    {{ user_form.email }}
+                </div>
+                <div class="md:col-span-2">
+                    {{ user_form.password.label_tag }}
+                    {{ user_form.password }}
+                </div>
+            </div>
+
+            <!-- Profile fields -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    {{ profile_form.phone.label_tag }}
+                    {{ profile_form.phone }}
+                </div>
+                <div>
+                    {{ profile_form.skills.label_tag }}
+                    {{ profile_form.skills }}
+                </div>
+                <div class="md:col-span-2">
+                    {{ profile_form.resume.label_tag }}
+                    {{ profile_form.resume }}
+                </div>
+                <div class="md:col-span-2">
+                    {{ profile_form.profile_pic.label_tag }}
+                    {{ profile_form.profile_pic }}
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-purple-700 text-white py-3 rounded-xl hover:bg-pink-500 transition duration-300 font-semibold">
+                Register
+            </button>
+        </form>
+        <p class="text-center text-gray-500 mt-4">
+            Already have an account? 
+            <a href="{% url 'accounts:login' %}" class="text-purple-700 hover:underline">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
